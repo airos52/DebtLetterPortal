@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>{{ doc_title }}</title>
+    <style>
+/* ==================== START PLEADING LINE SECTION ==================== */
+        @page {
+            size: Letter;
+            /* 60pt top/bottom = exactly 28 lines of 24pt; left 1.5in */
+            margin: 60pt 1in 60pt 108pt;
+
+            /* Footer and page number stacked so they cannot collide */
+            @bottom-center {
+                content: "ALL CONSUMER REPORTING SHALL CEASE & DESIST UNTIL THIS REQUEST, POINT FOR POINT IS FULFILLED\A Page " counter(page) " of " counter(pages);
+                white-space: pre;
+                text-align: center;
+                font: 7pt/10pt Arial, sans-serif;
+            }
+        }
+
+        /* Double rule + numbers 1-28. A fixed element repeats on every page;
+           the negative offsets cancel the margins so it starts at the paper edge. */
+        .pleading-paper {
+            position: fixed;
+            top: -60pt;
+            left: -108pt;
+            width: 612pt;
+            height: 792pt;
+            z-index: -1;
+        }
+
+        body {
+            font-family: "Times New Roman", Times, serif;
+            font-size: 12pt;
+            line-height: 24pt; /* one numbered line */
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Keep vertical spacing in whole lines so text stays on the numbers */
+        p, h1, h2, h3 { margin: 0 0 24pt 0; }
+/* ===================== END PLEADING LINE SECTION ===================== */
+
+        /* Formatting Styles */
+        h1, h2, h3 { 
+            text-align: center; 
+            text-transform: uppercase; 
+            font-size: 12pt;
+        }
+        
+        .single-space, .header-table, .legal-table { 
+            line-height: 12pt; /* two single-spaced lines per number */
+        }
+        
+        .header-table {
+            width: 100%;
+            margin-bottom: 24pt;
+            border-collapse: collapse;
+        }
+        .header-table td {
+            vertical-align: top;
+            width: 50%;
+            padding: 0;
+        }
+        
+        .take-notice {
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .bold { font-weight: bold; }
+        .center { text-align: center; }
+        
+        table.legal-table { 
+            width: 100%; 
+            border-collapse: collapse; 
+            margin: 0 0 24pt 0; 
+            font-size: 10pt; 
+        }
+        table.legal-table th, table.legal-table td { 
+            border: 1px solid black; 
+            padding: 8px; 
+            text-align: left; 
+            vertical-align: top; 
+        }
+        
+        .page-break { page-break-before: always; }
+    </style>
+</head>
+<body>
+    <img class="pleading-paper" alt="" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22612pt%22%20height%3D%22792pt%22%20viewBox%3D%220%200%20612%20792%22%3E%3Cpath%20d%3D%22M99%2021V729M101.5%2021V729%22%20stroke%3D%22black%22%20stroke-width%3D%220.75%22%20fill%3D%22none%22/%3E%3Cg%20font-family%3D%22Times%20New%20Roman%2C%20Liberation%20Serif%2C%20serif%22%20font-size%3D%2212%22%20text-anchor%3D%22end%22%3E%3Ctext%20x%3D%2295%22%20y%3D%2276%22%3E1%3C/text%3E%3Ctext%20x%3D%2295%22%20y%3D%22100%22%3E2%3C/text%3E%3Ctext%20x%3D%2295%22%20y%3D%22124%22%3E3%3C/text%3E%3Ctext%20x%3D%2295%22%20y%3D%22148%22%3E4%3C/text%3E%3Ctext%20x%3D%2295%22%20y%3D%22172%22%3E5%3C/text%3E%3Ctext%20x%3D%2295%22%20y%3D%22196%22%3E6%3C/text%3E%3Ctext%20x%3D%2295%22%20y%3D%22220%22%3E7%3C/text%3E%3Ctext%20x%3D%2295%22%20y%3D%22244%22%3E8%3C/text%3E%3Ctext%20x%3D%2295%22%20y%3D%22268%22%3E9%3C/text%3E%3Ctext%20x%3D%2295%22%20y%3D%22292%22%3E10%3C/text%3E%3Ctext%20x%3D%2295%22%20y%3D%22316%22%3E11%3C/text%3E%3Ctext%20x%3D%2295%22%20y%3D%22340%22%3E12%3C/text%3E%3Ctext%20x%3D%2295%22%20y%3D%22364%22%3E13%3C/text%3E%3Ctext%20x%3D%2295%22%20y%3D%22388%22%3E14%3C/text%3E%3Ctext%20x%3D%2295%22%20y%3D%22412%22%3E15%3C/text%3E%3Ctext%20x%3D%2295%22%20y%3D%22436%22%3E16%3C/text%3E%3Ctext%20x%3D%2295%22%20y%3D%22460%22%3E17%3C/text%3E%3Ctext%20x%3D%2295%22%20y%3D%22484%22%3E18%3C/text%3E%3Ctext%20x%3D%2295%22%20y%3D%22508%22%3E19%3C/text%3E%3Ctext%20x%3D%2295%22%20y%3D%22532%22%3E20%3C/text%3E%3Ctext%20x%3D%2295%22%20y%3D%22556%22%3E21%3C/text%3E%3Ctext%20x%3D%2295%22%20y%3D%22580%22%3E22%3C/text%3E%3Ctext%20x%3D%2295%22%20y%3D%22604%22%3E23%3C/text%3E%3Ctext%20x%3D%2295%22%20y%3D%22628%22%3E24%3C/text%3E%3Ctext%20x%3D%2295%22%20y%3D%22652%22%3E25%3C/text%3E%3Ctext%20x%3D%2295%22%20y%3D%22676%22%3E26%3C/text%3E%3Ctext%20x%3D%2295%22%20y%3D%22700%22%3E27%3C/text%3E%3Ctext%20x%3D%2295%22%20y%3D%22724%22%3E28%3C/text%3E%3C/g%3E%3C/svg%3E">
+
+    <!-- The Main Text Content Starts Right Here -->
+    <table class="header-table">
+        <tr>
+            <td>
+                <strong>{{ name_1 }}</strong><br>
+                {{ sender_address }}<br>
+                {{ sender_city }}, {{ sender_state_abbr }} {{ sender_zip }}<br>
+                {{ sender_email }}<br>
+                {{ sender_phone }}
+            </td>
+            <td>
+                <strong>{{ collector_name_1 }}</strong><br>
+                {{ collector_title }}<br>
+                {{ collector_address }}<br>
+                {{ collector_city_state_zip }}
+                
+                {% if has_second_collector %}
+                <br><br>
+                <strong>{{ collector_name_2 }}</strong><br>
+                {{ collector_title_2 }}<br>
+                {{ collector_address_2 }}<br>
+                {{ collector_city_state_zip_2 }}
+                {% endif %}
+            </td>
+        </tr>
+    </table>
+
+    <p class="center"><strong>{{ date_generated }}</strong></p>
+
+    <h1>REQUEST FOR JURISDICTION VALIDITY & VERIFICATION</h1>
+    <p class="center"><strong>{{ notice_type }} NOTICE</strong></p>
+    
+    <p class="bold">RE: {{ name_1 }}; Collector ID: {{ resurgent_id }}; SSN XXX-XX-{{ ssn_last4 }}; DOB {{ dob }}, {{ balance }}</p>
+
+    <p class="bold">CC Parties:</p>
+    <div class="single-space" style="font-size: 10pt;">
+        <p>OFFICE OF THE ATTORNEY GENERAL OF {{ ag_state }}<br>
+        {{ ag_attn }}<br>
+        {{ ag_address }}</p>
+        
+        <p>CALIFORNIA ATTORNEY GENERAL<br>
+        CONSUMER PROTECTION DIVISION<br>
+        1300 I STREET SACRAMENTO, CA 95814</p>
+
+        <p>ATTN: MICHAEL J. HSU<br>
+        DBA ACTING COMPTROLLER OF THE CURRENCY<br>
+        400 7th STREET, S.W.<br>
+        WASHINGTON, D.C. 20219</p>
+
+        <p>ATTN: KATY KALE<br>
+        DBA ACTING ADMINISTRATOR<br>
+        GENERAL SERVICES ADMINISTRATION<br>
+        1800 F STREET, N.W.<br>
+        WASHINGTON, DC 20405</p>
+
+        <p>ATTN: CAROL FORTINE OCHOA<br>
+        DBA U.S. INSPECTOR GENERAL<br>
+        GENERAL SERVICES ADMINISTRATION<br>
+        1800 F STREET, N.W.<br>
+        WASHINGTON, DC 20405</p>
+    </div>
+
+    <p><span class="take-notice">TAKE NOTICE</span>, the Trust Office is in receipt of your correspondence dated {{ prior_date_1 }} and {{ prior_date_2 }} and wish to respectfully advise that you validate your claim with a proper answer to the Trust Office's lawful request to all points of material facts. If not, it shall serve as acquiescence and an act of silence. This notice shall serve a {{ notice_type }} NOTICE. Be advised Avila v. Rubin 95 F.3d 222, 228 (7th Circuit 1996), "an attorney cannot simply "lend" his name, letterhead, or form letters to a collection agency without being meaningfully involved in the collection." This is your opportunity to provide adequate business records (Chain of Title/Assignment) supporting your right administrate Trust Property. {{ collector_name }} is a debt collector and/or debt buyer. You must provide proof of assignment and chain of title as evidence of business records from the original creditor, {{ original_creditor }}, and from every subsequent assignee.</p>
+
+    <p class="bold center">ALL CONSUMER REPORTING SHALL CEASE & DESIST UNTIL THIS REQUEST, POINT FOR POINT IS FULFILLED</p>
+
+    <h2><span class="take-notice">TAKE JUDICIAL NOTICE</span> OF THE FOLLOWING (FRCP Rule 201. Judicial Notice of Adjudicative Facts):</h2>
+
+    <p>Definitions:<br>
+    a. Persons – It is also used to denote a corporation, which is an artificial person. (No.2 Bouvier's Law Dictionary, 1856 Edition)<br>
+    b. Citizen – Citizens are either native born or naturalized... (No. 2 Bouvier's Law Dictionary, 1856 Edition)<br>
+    c. Naturalized Citizen – One who, being an alien by birth, has received citizenship under the laws of the state or nation. (Blacks Law Dictionary, 4th Edition)<br>
+    d. State – The district of Columbia and the territorial districts of the United States... (No. 8 Bouvier's Law Dictionary, 1856 Edition)<br>
+    e. United States of America – are a corporation endowed with the capacity to sue and be sued, to convey and receive property. (No. 5 Bouvier's Law Dictionary, 1856 Edition)<br>
+    f. Location of United States – The United States is located in the District of Columbia. [Uniform Commercial Code § 9-307(h)]<br>
+    g. Cession – The act of ceding; a yielding or giving up; surrender; relinquishment of property or rights. (Blacks Law Dictionary, 4th Edition)<br>
+    h. Chain of Title – Successive conveyances, or other forms of alienation... (Blacks Law Dictionary, 4th Edition)<br>
+    i. Subject – Contracts. The thing which is the object of an agreement. (Bouvier's Law Dictionary, 1856 Edition)<br>
+    j. Valid – Of binding force; legally sufficient or efficacious; authorized by law. (Blacks Law Dictionary, 4th Edition)<br>
+    k. Verification (1) – Confirmation of correctness, truth, or authenticity by affidavit, oath, or deposition; McNamara v. Powell...<br>
+    l. Verification (2) – A declaration swearing that statements made in a document are true... Business Guides, Inc. v. Chromatic Commc'ns Enterprises, Inc., 498 U.S. 533 (1991)</p>
+
+    <p>I, {{ name_4 }} hereby declare my nationality an Aboriginal Californian National but NOT a United States Citizen per Pub. L. 94-241 March 24, 1976 90 STAT. 266, section 302; 2016 GPO Style Manual, page 95, Sections 5.22 & 5.23 Nationalities and the name {{ name_1 }} d/b/a {{ name_2 }} is the trust property of a foreign irrevocable express trust, which does not meet the requirements of the Court Test nor the Control Test. The Sole Trustee of the Express Trust is a non-resident alien and has authority to make all substantial decisions of the Trust, including Trust Property.</p>
+
+    {% if has_lien %}
+    <p>The trust is the {{ notice_ordinal }} Lien Holder of the 14th Amendment Person {{ name_1 }} d/b/a {{ name_2 }} filed within the real estate records with the county of TULARE County; referenced by the Secretary of the State of California Financing Statement. Let it be known, it is not my intention to avoid a debt I "lawfully" not "legally" owe and wish to lawfully give you the opportunity to lawfully validate your claim and right to administrate and or collect any amount of money from the Sole Trustee without their express written consent. The trust is the holder in due course of the trust property via a valid recorded $9,000,000,000.00 Lien (promissory note – Exhibit {{ exhibit }}) and respectfully request that you provide proof of lawful consideration, equity for equity to substantiate your claim as prima facie evidence in any court of record.</p>
+    {% endif %}
+
+    <p><span class="take-notice">TAKE JUDICIAL NOTICE</span>, I refer to the unlawful notices dated {{ prior_date_1 }} and {{ prior_date_2 }} or any attempts to collect via USPS mail statements, email correspondences, telephone, credit reporting and/or facsimile would constitute you as a third party intervener and in trespass of the private name {{ name_1 }} d/b/a {{ name_2 }} (corp. sole) and his private information under contract/trust indenture of the foreign irrevocable express trust. A third party intervener is a volunteer, stranger, or intermeddler is "one who thrust himself into a situation on her own initiative, and not one who becomes a party to a transaction upon the urgent petition of a person who is vitally interested, and whose rights would be sacrificed should she not respond to the importunate appeal." – Laffranchini, 39 Nev. 48, 153P. at 252. Parties may be considered volunteers if, in making a payment, they have no interest of their own to protect, they act without any obligation, legal or moral, and they act without being requested to do so by the person liable on the alleged, original obligation. Henningsen v. United States Fidelity Guar. Co., 208 U.S. 404, 411 (1908); Smith v. State Sav. & Loan Ass'n, 175 Cal. App. 3d 1092, 1098, 223 Cal. Rptr. 298, 301 (1986); Norfolk & Dedham Fire Ins. Co. v. Aetna Casualty & Surety Co., 132 Vt.341,344,318 A.2d 659, 661 (1974).</p>
+
+    <p><span class="take-notice">TAKE JUDICIAL NOTICE</span>, {{ collector_name }} (i.e. assignee), a third party debt collector is intervening on behalf of {{ original_creditor }} (i.e. Issuer) for the account (Ending {{ account_ending }}). All previously or future mail, email, telephonic conversations and facsimiles are in violation of U.S. Code – Title 26 – Subtitle F – Chapter 61 – Subchapter A – Part IV - § 6065 – Verification of Returns, Except as otherwise provided by the Secretary, any return, declaration, statement, or other document required to be made under any provision of the internal revenue laws or regulations shall contain or be VERIFIED BY A WRITTEN DECLARATION that it is made under the penalties of perjury. (Aug. 16, 1954, ch. 736, 68A Stat. 749; Pub. L.94-455, title XIX, §1906(a)(6), (b)(13)(A), Oct. 4, 1976, 90 Stat. 1824, 1834.) Therefore, you are, according to Chief Justice Stephen Breyer of the US Supreme Court, in direct violation of the COURT OF COMMON PLEAS OF PHILADELPHIA COUNTY PENNSYLVANIA, COURT OF APPEALS FOR THE SEVENTH CIRCUIT; HEINTZ v. JENKINS 514 U.S. 291, 2, and in jeopardy of fraud by mail for attempting to commit felony conversion and attempted theft of Respondent's property for which restitution will be sought. At this time you have set forth two (2) predictors of the three (3) needed to begin a Racketeering lawsuit against you and any other firms listed.</p>
+
+    <h2>REAL PARTY OF INTEREST REQUIREMENT</h2>
+    <p>{{ original_creditor }} (i.e. Issuer); to be stated by the Assignee as the Assignor<br>
+    {{ collector_name }} (i.e. third party) herein known as Assignee</p>
+
+    <p>The issue of the real party of interest is largely a procedural requirement and should never become more important than the purpose which it seeks to accomplish – Eisinger v. Stern, 57 Misc.2d 16, 290 N.Y.S.2d 979 (sup. Ct.Oneida Cnty. 1968). An assignment is a transfer of all the interests and rights to the thing assigned; the assignee thereafter stands in the shoes of the assignor and may enforce the contract against the original obligor in his own name – Price v. RLI Ins. Co., 914 So.2d 1010 (Fla.App.5.Dist.2005); see also Citizens Fed. Bank, F.S.B. v. Brickler, 683 N.E. 2d 358 (Ohio App. 2d 1996).</p>
+
+    <p>In a string of cases refusing to grant judgment to the debt buyers (i.e. assignee) based on confusion over ownership, the New York courts have succinctly summarized the issue: Because multiple creditors may make collection efforts for the same underlying debt even after assignment...failure to give notice of assignment may result in the debtor having to pay the same debt more than once or ignoring a notice because the debtor believes he or she has previously settled the claim.</p>
+
+    <p>The problem with establishing ownership, the MBNA court, deals squarely with the core issue of standing, i.e., the ability to even bring the case into court: It is imperative that an assignee establish its standing before a court, since "lack of standing renders the litigation a nullity." It is the "assignee's burden to prove the assignment" and "an assignee must tender proof of assignment of a particular account or, if there were an oral assignment, evidence of consideration paid and delivery of the assignment." Such assignment must clearly establish that Respondent's account was included in the assignment. A general assignment of accounts will not satisfy this standard and the full chain of valid assignments must be provided, beginning with the assignor where the debt originated and concluding with the Petitioner... MBNA Am. Bank v. Nelson, 15 Misc. 3rd 1148, 841 N.Y.S. 2d 846 (N.Y. 2007).</p>
+
+    <p>At least one municipality, five states and one set of local court rules now require additional proof from debt owners to verify their ownership of accounts in collection suits or otherwise subject debt buyers to requirements formerly restricted to collection agencies:</p>
+
+    <table class="legal-table">
+        <tr>
+            <th>Jurisdiction</th>
+            <th>Law or Rule</th>
+            <th>Requirements</th>
+        </tr>
+        <tr>
+            <td>State of California</td>
+            <td>Cal. Civ. Code § 1788.50 et seq. (California Fair Debt Buying Practices Act)</td>
+            <td>requires debt buyers to possess specific documentation before collecting, including the original creditor's name, the account number, the date of charge-off, the amount of the charge-off, the date of purchase, the purchase price, and a copy of the contract or agreement. See §§ 1788.52, 1788.54.</td>
+        </tr>
+        <tr>
+            <td>State of California</td>
+            <td>Full chain of title in collection proof</td>
+            <td>Cal. Civ. Code § 1788.58 – a debt buyer filing suit must include the name of the original creditor, the account number, the date and amount of the charge-off, the date of purchase, the name of each assignee, and a copy of the contract or agreement. Cal. Civ. Code § 1788.60 – the debt buyer must attach business records establishing the debt.</td>
+        </tr>
+        <tr>
+            <td>State of California</td>
+            <td>Written assignment documentation</td>
+            <td>Cal. Civ. Code § 1788.52 (debt buyer must possess written assignment); Cal. Civ. Code § 1788.54 (documentation requirements); Cal. Com. Code § 9109 (assignment of accounts).</td>
+        </tr>
+        <tr>
+            <td>State of California</td>
+            <td>Account-specific transfer documents</td>
+            <td>Cal. Civ. Code § 1788.58(b) and § 1788.60 – the debt buyer must allege and prove the specific account, the chain of title, and attach business records. California courts require account-specific evidence; generalized assignment schedules are insufficient. See Cach, LLC v. Askew, 219 Cal. App. 4th 917 (2013) (debt buyer must prove chain of title and ownership).</td>
+        </tr>
+        <tr>
+            <td>State of California</td>
+            <td>Ownership documentation</td>
+            <td>Cal. Civ. Code § 1788.50 et seq. (Fair Debt Buying Practices Act) and Rosenthal Act, Civ. Code § 1788.1 et seq. – debt buyers are "debt collectors" under California law and must provide ownership documentation.</td>
+        </tr>
+        <tr>
+            <td>State of California</td>
+            <td>Unbroken chain of ownership</td>
+            <td>Cal. Civ. Code § 1788.58 and § 1788.60 – the debt buyer must attach each assignment or other writing evidencing transfer of ownership to establish an unbroken chain. See Cach, LLC v. Askew, 219 Cal.App.4th 917 (2013); Herrera v. First Resolution Inv. Corp., 2016 WL 3381941 (C.D. Cal. 2016).</td>
+        </tr>
+        <tr>
+            <td>State of California</td>
+            <td>Ownership documents</td>
+            <td>Cal. Civ. Code § 1788.50 et seq. and Rosenthal Act — same as above.</td>
+        </tr>
+    </table>
+
+    <p>In addition, numerous courts have ruled that debt buyers such as {{ collector_name }} lacked standing to proceed with suits or claim against debtors, where the debt buyer was unable to prove a chain of title to the account. See Unifund CCR Partners v. Cavender, 14 Fla. L. Weekly Supp. 975b (Orange County, July 20, 2007); MBNA Am. Bank v. Nelson, 15 Misc. 3rd 1148, 841 N.Y.S. 2d 846 (N.Y. 2007); In re Leverett, 378 B.R. 793, 800 (Bankr. E.D. Tex. 2007); Unifund v. Ayhan, 2008 Wash.App.LEXIS 1922 (August 5, 2008): Nyankojo v.North Star Capital Acquisition, 679 S.E. 2d 57, 298 Ga. App.6 (2009); Wirth v. Cach, LLC, 685 S.E.2d 433, 300 Ga. App.488 (2009).</p>
+
+    <p>I, {{ name_1 }} d/b/a {{ name_2 }} (corp. sole), lawfully demand proof of debt ownership describing first-hand knowledge by way of affidavit and sworn declaration under penalty of perjury formally served to me via proof of service, of the following made pursuant to THE FAIR DEBT COLLECTIONS PRACTICES ACT, FAIR CREDIT REPORTING ACT, TRUTH IN LENDING ACT, THE FEDERAL RULES OF CIVIL PROCEDURE AND THE FEDERAL RULES OF EVIDENCE within thirty (30) days of receipt of this USPS Certified Mail Notice:</p>
+
+    <h2>PRE-TRIAL ADMISSIONS/INTERROGATORIES/DISCOVERY</h2>
+    <p>PURSUANT TO [FRCP RULE 17 AND FRCP 34], FAILURE TO RESPOND WITHIN 30 DAYS TO EACH NUMBERED ITEM BELOW IS ESTOPPEL. SANCTIONS MAY BE IMPOSED FOR REFUSAL TO ANSWER QUESTIONS OF DISCOVERY</p>
+
+    <p>First-hand knowledge by way of affidavit and sworn declaration under penalty of perjury an Account Chain of Title Validation reports; describing the Issuer and Assignor authentic registration of debt from its inception, registered and managed with Global Debt Registry, herein known as GDR, generated in a manner calculated to meet the federal rules of evidence for the business hearsay rule of the following electronic business records:<br>
+    i) Initial Registration Report (IRR) of the original creditors (i.e. Issuer and Assignor) portfolio of charged off debt with GDR<br>
+    ii) The initial registered portfolio's unique Portfolio Certification Number (PCN) and unique Registered Account Identifier (Registry ID) New assigned PCN from GDR's sale of initial portfolio to the assignee {{ collector_name }}. to compare key data elements and authenticity<br>
+    iii) A copy of GDR's authenticated Transfer of Ownership Registration (TOR), detailing {{ collector_name }} electronic signature in compliance with the E-SIGN Act<br>
+    iv) A copy of GDR's authenticated Account History Report (AHR), detailing the Registered Account data provided by the Issuer and Subsequent Debt Owner(s) as sellers; including the Chain of Ownership Summary</p>
+
+    <p>1. First-hand knowledge by way of affidavit and sworn declaration under penalty of perjury that you, {{ collector_name }} (i.e. third party) are aware 15 U.S.C. § 1523. Tax status of gifts and bequest of property – "For the purpose of Federal income, estate, and gift taxes, property accepted under section 1522 of this title shall be considered as a gift or bequest to or for the use of the United States and the trust property being under the trust indenture/contract of a natural person is not subject to gift taxes.</p>
+
+    <p>2. First-hand knowledge by way of affidavit and sworn declaration under penalty of perjury that you, {{ collector_name }} (i.e. third party) are aware an Ohio court permitted the testimony and introduction of evidence (GDR's, IRR, TOR and AHR) concerning the GDR process and ruled that it established chain of title for the debt owner, who was pursuing a collection case against the debtor per Symmetric Acquisitions, LLC v. Troyer, No. 09 CVF 7891 (Canton Municipal Court, Stark County, OH) (February 2, 2010) and the judge ruled that GDR's testimony established title as business records, using affidavits to establish foundation pursuant to Federal Rules of Evidence 803(6) sets forth the "business records exceptions" to the hearsay rule, which allows certain records to be admitted as evidence. 803(6) requires that a record, to be admitted as a business record, be a memorandum, report, record, or data compilation, in any form, of acts, events, conditions, opinions...made at or near the time by, or from information transmitted by, a person with knowledge, if kept in the course of a regularly conducted business activity, and if it was the regular practice of that business activity to make the memorandum, report, record or data compilation...These elements may be established either by "the testimony of the custodian or other qualified witness, or by certification that complies with [Federal Rule of Evidence] 902(11),...902(12), or a statute permitting certification" (in other words, by submission of a conforming affidavit).</p>
+
+    <p>3. First-hand knowledge by way of affidavit and sworn declaration under penalty of perjury that you, {{ collector_name }} (i.e. third party) are a real party of interest and the current holder of the debt instrument/note or possess a Financing Statement over a Judgment Lien that it is NOT being on-sold to another party in correlation to The Fair Debt Collections Practices Act, 15 USC 1982(f) subsection 808(1).</p>
+
+    <p>4. First-hand knowledge by way of affidavit and sworn declaration under penalty of perjury that you, {{ collector_name }} (i.e. third party) on behalf of the {{ original_creditor }} fully understand the following case laws:<br>
+    First, the burden of proving an assignment falls upon the party asserting rights there under. In an action on an assignee to enforce an assigned right, the evidence must be sufficient to establish the fact of assignment when that fact is in issue, but the measure of sufficiency requires that the evidence of assignment be clear and positive to protect an obligor from any further claim by the primary oblige. – Cockerell v. Title Insurance & Trust Co., (1954) 42 Cal.2d 284, 292)<br>
+    Second, the assignment must describe the subject matter of the assignment with sufficient particularity to identity the rights assigned. – Mission Valley East, Inc. v. County of Kern, (1981) 120 Cal.App.3d 89, 96)<br>
+    Third, lacking the proper allegations, a non-owner plaintiff lacks standing to sue. Without standing there is no actual or justifiable controversy and courts will not entertain such cases. – 3 Witkin Cal. Procedure 3rd Edition 1985, Action §44 PP.70-72; Allen v Wright, (1984) 468 U.S. 737)<br>
+    Fourth, the practice we wish to see terminated is that of attorneys making unsworn statements of fact at hearings which trial courts may consider as establishing facts. It is essential that attorneys conduct themselves as officers of the court; but their unsworn statements do not establish facts in the absence of stipulation. Trial judges cannot rely upon these unsworn statements as the basis for making factual determinations; and this court cannot so consider them on review of the record. If the advocate wishes to establish a fact, he must provide sworn testimony through witnesses other than himself or a stipulation to which his opponent agrees. [The original creditor (i.e. Issuer, Assignor), debt buyer (i.e. third party collector, Assignee), attorneys or representatives MUST provide proof of claim via sworn statement.] – Leon Shaffer Golnick Adv.v. Cedar; District Court of Appeals of Florida, Fourth District, Dec 29, 1982 423 So.2d 1015 (Fla. Dist. Ct. App. 1982)<br>
+    Fifth, an Assignor may not maintain an action upon a claim after making an absolute assignment of it to another: his right to demand performance is extinguished, the assignee acquiring such right. To "assign" ordinarily means to transfer title of ownership or property, but an assignment, to be effective, must include manifestation to another person by the owner or a third person. It is the substance and not the form of a transaction, which determines whether an assignment was intended. If from the entire transaction and the conduct of the parties it clearly appears that the intent of the parties was to pass title to the chose in action, then the assignment will be held to have taken place. – McCown v. Spencer (1970) 8 Cal.App.3d 216, 225 [87 Cal.Rptr. 213]</p>
+
+    <p>5. First-hand knowledge by way of affidavit and sworn declaration under penalty of perjury that you, {{ collector_name }} (i.e. third party) fully understand, "A claimant may enforce a lien only if the claimant has given preliminary notice with proof of service.</p>
+
+    <p>6. First-hand knowledge by way of affidavit and sworn declaration under penalty of perjury that you, {{ collector_name }} (i.e. third party) have requested in writing and obtained the Sole Trustee's express written consent to contact the alleged debtor at any authorized time permitted by the FDCPA and are NOT IN VIOLATION of The Fair Debt Collections Practices Act, [15 USC 1692(c) subsection 805(a) COMMUNICATION WITH THE CONSUMER GENERALLY. Without the prior consent of the consumer given directly to the debt collector or the express permission of a court of competent jurisdiction, a debt collector may not communicate with a consumer in connection with the collection of any debt.]</p>
+
+    <p>7. First-hand knowledge by way of affidavit and sworn declaration under penalty of perjury that you, {{ collector_name }} (i.e. third party) have obtained permissible purpose to obtain {{ name_3 }} (corp. sole) consumer report via admissible evidence from Global Debt Registry's Chain of Title Validation Report on behalf of the {{ notice_ordinal }} lien holder and are NOT IN VIOLATION of The Fair Debt Collections Practices Act, [15 USC 1681b. Permissible Purposes of consumer reports – (f) Certain Use or Obtaining Information Prohibited or in breach of Equity. A person shall not use or obtain a consumer report for any purpose unless – (1) the consumer report is obtained for a purpose for which the consumer report is authorized to be furnished under this section; and (2) the purpose is certified in accordance with section 1681e of this title by prospective user of the report through a general or specific certification.]</p>
+
+    <p>8. First-hand knowledge by way of affidavit and sworn declaration under penalty of perjury that you, {{ collector_name }} (i.e. third party) are NOT IN VIOLATION of The Fair Debt Collections Practices Act and understand the consequences of acting against [15 USC 1681q. Obtaining information under false pretenses. Any person who knowingly and willfully obtains information on a consumer from a consumer reporting agency under false pretenses shall be fined under title 18, imprisoned for not more than 2 years, or both.]</p>
+
+    <p>9. First-hand knowledge by way of affidavit and sworn declaration under penalty of perjury that you, {{ collector_name }} (i.e. third party) are NOT IN VIOLATION of [U.S. Code – Title 42 – Chapter 7 – Subchapter II - § 407 – Assignment of Benefits (a) The rights of any person to any future payment under this subchapter shall not be transferable or assignable, at law or in equity, and none of the moneys paid or payable or rights existing under this subchapter shall be subject to execution, levy, attachment, garnishment, or other legal process, or to the operation of any bankruptcy or insolvency law.]</p>
+
+    {% if has_lien %}
+    <p>10. First-hand knowledge by way of affidavit and sworn declaration under penalty of perjury that you, {{ collector_name }} (i.e. third party) is aware of the secured party: Foreign Irrevocable Express Trust's miscellaneous non-UCC filing referenced by the filing of a Notice of Lien with the California Secretary of State office, detailing its {{ notice_ordinal }} Lien Holder rights of $9,000,000,000.00 lien against the debtor {{ name_3 }} (trust property/certificate of title) and the Foreign Irrevocable Express Trust as the true creditor; pursuant to UCC § 9-311 (a) [Security interest subject to other law.] Except as otherwise provided in subsection (d), the filing of a financing statement is not necessary or effective to perfect a security interest in property subject to: (2) [list any statute covering automobiles, trailers, mobile homes, boats, farm tractors, or the like, which provides for a security interest to be indicated on a certificate of title as a condition or result of perfection, and any non-Uniform Commercial Code central filing statute.]</p>
+    {% endif %}
+
+    <p>11. First-hand knowledge by way of affidavit and sworn declaration under penalty of perjury that you, {{ collector_name }} (i.e. third party) is aware that UCC § 9-312 (a) [Perfection by filing permitted.] A security interest in chattel paper, negotiable documents, instruments, or investment property may be perfected by filing and per the California's Secretary of State "certified debtor search" records, NO LIEN has ever been filed against {{ name_3 }} (corp. sole); perfecting {{ collector_name }} (i.e. third party) or the {{ original_creditor }}'s security interests, to usurp the secured party, known as a Foreign Irrevocable Express Trust.</p>
+
+    <p>12. First-hand knowledge by way of affidavit and sworn declaration under penalty of perjury that you, {{ collector_name }} (i.e. third party) is aware UCC § 9-309 The following security interests are perfected when they attach: (2) an assignment of accounts or payment intangibles which does not by itself or in conjunction with other assignments to the same assignee transfer a significant part of the assignor's outstanding accounts or payment intangibles; (4) a sale of a promissory note; (12) an assignment for the benefit of all creditors of the transferor and subsequent transfers by the assignee thereunder.</p>
+
+    <p>13. First-hand knowledge by way of affidavit and sworn declaration under penalty of perjury that you, {{ collector_name }} (i.e. third party) fully understands failure to answer this lawful jurisdiction validation point for point in 30 days pursuant to FRCP Rule 17 and FRCP 34 and continue to commit fraudulent actions of false consumer reporting and any attempts to unlawfully collect the alleged debt via telephone, facsimile, email and mail, {{ collector_name }} (i.e. third party) agrees to pay {{ name_1 }} in the name {{ name_2 }} by bank check, in any amount determined by chancery or equity court for breach of trust property.</p>
+
+    <p>14. First-hand knowledge by way of affidavit and sworn declaration under penalty of perjury that you, {{ collector_name }} (i.e. third party) fully understands {{ name_1 }} lawful status in the United States of America as an Californian National per Public Law 94-241.</p>
+
+    <p>15. First-hand knowledge by way of affidavit and sworn declaration under penalty of perjury that you, {{ collector_name }} fully understand that under Article I, Section 1 of the California Constitution, all people are 'by nature free and independent' and have 'inalienable rights,' including 'acquiring, possessing, and protecting property'. Furthermore, under Article I, Section 24, the rights guaranteed by the California Constitution are not dependent on those guaranteed by the United States Constitution, and this declaration of rights may not be construed to impair or deny others retained by the people.</p>
+
+    <p class="bold center" style="margin-top: 24pt;">ALL CONSUMER REPORTING SHALL CEASE & DESIST UNTIL THIS REQUEST, POINT FOR POINT IS FULFILLED.</p>
+
+    <p style="margin-top: 24pt;">Signed: _______________________________________<br>
+    Dated: {{ date_generated }}</p>
+    <p>{{ name_1 }}</p>
+
+    <div class="page-break"></div>
+    
+    <!-- PROOF OF SERVICE -->
+    <div class="single-space">
+        <h1>PROOF OF SERVICE</h1>
+
+        <p>I, the undersigned, say: I am over the age of 18 years and I am a party to the action or proceeding. My business address is {{ sender_address }}, {{ sender_city }}, {{ sender_state_full }} {{ sender_zip }}.</p>
+
+        <p>On {{ date_generated }}, I served the foregoing document(s) described as <strong>REQUEST FOR JURISDICTION VALIDITY & VERIFICATION – {{ notice_type }} NOTICE</strong> on all interested parties listed above in this action by placing copies thereof enclosed in a sealed envelope addressed as follows:</p>
+
+        <div class="address-block" style="margin-left: 40px;">
+            <p><strong>{{ collector_name_1 }}</strong><br>
+            {{ collector_title }}<br>
+            {{ collector_address }}<br>
+            {{ collector_city_state_zip }}</p>
+            
+            {% if has_second_collector %}
+            <p><strong>{{ collector_name_2 }}</strong><br>
+            {{ collector_title_2 }}<br>
+            {{ collector_address_2 }}<br>
+            {{ collector_city_state_zip_2 }}</p>
+            {% endif %}
+        </div>
+
+        <p>[X] BY MAIL – I deposited such envelope in the mail at {{ sender_city }}, {{ sender_state_full }}, with first class postage thereon fully prepaid. I am readily familiar with the business practice for collection and processing of correspondence for mailing. Under that practice, it is deposited with the United States Postal Service on that same day, at {{ sender_city }}, {{ sender_state_full }}, in the ordinary course of business. I am aware that on motion of the party served, service is presumed invalid if postage cancellation date or postage meter date is more than (1) day after the date of deposit for mailing in affidavit; and or</p>
+
+        <p>I declare under penalty of perjury [28 U.S. Code 1746(1)] under the laws of the United States of America that the forgoing is true and correct.</p>
+
+        <p style="margin-top: 24pt;">Executed on {{ date_generated }} at {{ sender_city }}, {{ sender_state_full }}</p>
+
+        <p style="margin-top: 24pt;">_______________________________________________<br>
+        {{ name_1 }}, Authorized Representative</p>
+    </div>
+
+</body>
+</html>
